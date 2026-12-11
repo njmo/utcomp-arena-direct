@@ -6,8 +6,8 @@ static function ReplicationInfo MatchFor(PlayerController Player)
     local ReplicationInfo Info;
     if (Player == None) return None;
     foreach Player.DynamicActors(class'ReplicationInfo', Info)
-        if (string(Info.Class) ~= "ArenaHUD2004Duel_v002.ArenaMatchInfo"
-            || string(Info.Class) ~= "ArenaHUD2004Team_v002.ArenaTeamInfo")
+        if (string(Info.Class) ~= "ArenaHUD2004Duel_v004.ArenaMatchInfo"
+            || string(Info.Class) ~= "ArenaHUD2004Team_v004.ArenaTeamInfo")
             return Info;
     return None;
 }
@@ -17,7 +17,7 @@ static function bool IsVerified(PlayerController Player)
     local ReplicationInfo Info;
     if (Player == None) return false;
     foreach Player.DynamicActors(class'ReplicationInfo', Info)
-        if (Info.Owner == Player && string(Info.Class) ~= "ArenaHUD2004Core_v002.ArenaVerifiedInfo")
+        if (Info.Owner == Player && string(Info.Class) ~= "ArenaHUD2004Core_v004.ArenaVerifiedInfo")
             return true;
     return false;
 }
@@ -27,7 +27,7 @@ static function ReplicationInfo VoteFor(PlayerController Player)
     local ReplicationInfo Info;
     if (Player == None) return None;
     foreach Player.DynamicActors(class'ReplicationInfo', Info)
-        if (Info.Owner == Player && string(Info.Class) ~= "ArenaHUD2004Team_v002.ArenaTeamVoteInfo")
+        if (Info.Owner == Player && string(Info.Class) ~= "ArenaHUD2004Team_v004.ArenaTeamVoteInfo")
             return Info;
     return None;
 }
